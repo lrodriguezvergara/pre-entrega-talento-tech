@@ -1,5 +1,7 @@
 /* =========================================
-   NexoTech - Pre-Entrega Talento Tech
+   NexoTech - Proyecto Final Talento Tech
+   Se carga DESPUÉS de Bootstrap para poder
+   sobrescribir sus estilos por defecto.
    ========================================= */
 
 /* ---------- Variables y reset ---------- */
@@ -11,12 +13,14 @@
   --color-superficie: #ffffff;
   --color-texto: #1e293b;
   --color-texto-suave: #64748b;
+  --color-error: #b91c1c;
+  --color-exito: #15803d;
   --fuente-titulos: "Space Grotesk", sans-serif;
   --fuente-texto: "Inter", sans-serif;
   --radio: 12px;
   --sombra: 0 4px 14px rgba(15, 23, 42, 0.08);
 }
-/* ------------ Reset -------------- */
+
 * {
   margin: 0;
   padding: 0;
@@ -25,6 +29,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* para que el header fijo no tape los títulos al navegar */
 }
 
 body {
@@ -42,13 +47,46 @@ img {
 h1, h2, h3 {
   font-family: var(--fuente-titulos);
   line-height: 1.2;
+  color: inherit;
+}
+
+/* Bootstrap agrega márgenes a p, ul y títulos: los dejamos controlados por nuestro CSS */
+p, ul, h1, h2, h3 {
+  margin: 0;
+}
+
+/* Foco visible para quien navega con el teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* ---------- Enlace "Saltar al contenido" (accesibilidad) ---------- */
+.saltar-contenido {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.saltar-contenido:focus {
+  top: 1rem;
 }
 
 /* ---------- Header ---------- */
 .header {
-  position: sticky; 
+  position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 1020;
   background: linear-gradient(90deg, var(--color-primario-oscuro), var(--color-primario));
   box-shadow: var(--sombra);
 }
@@ -75,9 +113,14 @@ h1, h2, h3 {
   font-weight: 700;
 }
 
+.logo:hover {
+  color: #fff;
+}
+
 /* ---------- Navegación ---------- */
 .nav__lista {
   list-style: none;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -95,7 +138,50 @@ h1, h2, h3 {
 
 .nav__lista a:hover,
 .nav__lista a:focus-visible {
+  color: #fff;
   background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- Botón del carrito ---------- */
+.carrito-boton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+  font-family: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.carrito-boton:hover {
+  transform: translateY(-2px);
+}
+
+.carrito-boton__contador {
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primario-oscuro);
+  color: #fff;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+
+.carrito-boton__contador--activo {
+  animation: latido 0.35s ease;
+}
+
+@keyframes latido {
+  50% { transform: scale(1.3); }
 }
 
 /* ---------- Secciones generales ---------- */
@@ -129,11 +215,18 @@ main h2 {
   border: none;
   border-radius: var(--radio);
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: transform 0.2s, background-color 0.2s;
 }
 
 .boton:hover {
+  color: var(--color-texto);
   transform: translateY(-2px);
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* ---------- Hero (background con degradado) ---------- */
@@ -185,12 +278,28 @@ main .hero {
   gap: 1.5rem;
 }
 
+.productos__estado {
+  width: 100%;
+  text-align: center;
+  color: var(--color-texto-suave);
+  padding: 2rem 0;
+}
+
+.productos__estado--error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-error);
+}
+
 .card {
   flex: 1 1 230px;
   max-width: 300px;
   display: flex;
   flex-direction: column;
   background-color: var(--color-superficie);
+  border: none;
   border-radius: var(--radio);
   box-shadow: var(--sombra);
   overflow: hidden;
@@ -201,10 +310,26 @@ main .hero {
   transform: translateY(-4px);
 }
 
+.producto__imagen {
+  position: relative;
+}
+
 .card img {
   width: 100%;
   height: auto;
   background-color: #e2e8f0;
+}
+
+.producto__descuento {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  background-color: var(--color-error);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 999px;
 }
 
 .card__cuerpo {
@@ -220,11 +345,42 @@ main .hero {
   font-size: 0.95rem;
 }
 
-.card__cuerpo .card__precio {
-  margin-top: auto;
+.card__cuerpo .card-title {
+  font-size: 1.1rem;
+}
+
+.card__cuerpo .producto__categoria {
+  font-size: 0.75rem;
   font-weight: 600;
-  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--color-primario);
+}
+
+.card__precio {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--color-primario);
+}
+
+.producto__precio-lista {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--color-texto-suave);
+}
+
+.card__cuerpo .producto__stock {
+  font-size: 0.8rem;
+}
+
+.producto__boton {
+  width: 100%;
+  margin-top: 0.25rem;
 }
 
 /* ---------- Reseñas (Grid) ---------- */
@@ -324,11 +480,45 @@ main .resenas {
   border-color: transparent;
 }
 
+/* Validación con JavaScript: campo con error */
+.formulario .is-invalid {
+  border-color: var(--color-error);
+  background-color: #fef2f2;
+  margin-bottom: 0;
+}
+
+.formulario .invalid-feedback {
+  margin: 0 0 0.6rem;
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
+
 .formulario .boton {
   align-self: stretch;
 }
 
+.formulario__estado:empty {
+  display: none;
+}
+
+.formulario__estado {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.formulario__estado--ok {
+  background-color: #dcfce7;
+  color: var(--color-exito);
+}
+
+.formulario__estado--error {
+  background-color: #fee2e2;
+  color: var(--color-error);
+}
+
 .contacto__mapa h3 {
+  font-size: 1.25rem;
   margin-bottom: 0.8rem;
 }
 
@@ -376,6 +566,7 @@ main .resenas {
 
 .footer__redes {
   list-style: none;
+  padding: 0;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -392,17 +583,243 @@ main .resenas {
   text-decoration: underline;
 }
 
-/* ---------- Móvil: navegación centrada ---------- */
+/* ---------- Carrito (offcanvas de Bootstrap) ---------- */
+.carrito {
+  --bs-offcanvas-width: 420px;
+  background-color: var(--color-fondo);
+}
+
+.carrito__encabezado {
+  background: linear-gradient(90deg, var(--color-primario-oscuro), var(--color-primario));
+  color: #fff;
+}
+
+.carrito__encabezado h2 {
+  font-size: 1.4rem;
+}
+
+.carrito__vacio {
+  text-align: center;
+  color: var(--color-texto-suave);
+  padding: 2rem 0;
+}
+
+.carrito__lista {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.carrito__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.carrito__item img {
+  width: 72px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.carrito__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.carrito__info h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.carrito__info p {
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+  margin-bottom: 0.4rem;
+}
+
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cantidad__boton {
+  width: 2rem;
+  height: 2rem;
+  background-color: #f1f5f9;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cantidad__boton:hover:not(:disabled) {
+  background-color: #e2e8f0;
+}
+
+.cantidad__boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cantidad__input {
+  width: 3rem;
+  height: 2rem;
+  border: none;
+  border-left: 1px solid #cbd5e1;
+  border-right: 1px solid #cbd5e1;
+  text-align: center;
+  font-family: inherit;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.cantidad__input::-webkit-outer-spin-button,
+.cantidad__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.carrito__lateral {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+
+.carrito__subtotal {
+  font-weight: 600;
+  color: var(--color-primario);
+  white-space: nowrap;
+}
+
+.carrito__eliminar {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-error);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.carrito__resumen {
+  padding: 1rem;
+  background-color: var(--color-superficie);
+  border-top: 1px solid #e2e8f0;
+}
+
+.carrito__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+
+.carrito__total strong {
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  color: var(--color-primario-oscuro);
+}
+
+.carrito__acciones {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.carrito__acciones .btn {
+  flex: 1;
+}
+
+/* ---------- Compra simulada (modal) ---------- */
+.compra-exitosa {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.compra-exitosa:focus {
+  outline: none;
+}
+
+.compra-exitosa__icono {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #dcfce7;
+  color: var(--color-exito);
+  font-size: 1.8rem;
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+.compra-exitosa h3 {
+  margin-bottom: 0.5rem;
+}
+
+.compra-exitosa p {
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Avisos (toast de Bootstrap) ---------- */
+.aviso {
+  background-color: var(--color-primario-oscuro);
+  color: #fff;
+  border: none;
+}
+
+.aviso--error {
+  background-color: var(--color-error);
+}
+
+/* ---------- Móvil ---------- */
 @media (max-width: 599px) {
   .header__contenedor {
-    justify-content: center;
+    justify-content: space-between;
+  }
+
+  /* En el celular el menú baja a una segunda línea, debajo del logo y el carrito */
+  .nav {
+    order: 3;
+    width: 100%;
   }
 
   .nav__lista {
     justify-content: center;
   }
 
+  .carrito-boton__texto {
+    display: none;
+  }
+
   main h2 {
     font-size: 1.6rem;
+  }
+
+  .carrito__acciones {
+    flex-direction: column;
+  }
+
+  /* En el celular los avisos aparecen arriba para no tapar los botones del carrito */
+  .toast-container {
+    top: 0;
+    bottom: auto !important;
+    left: 0;
+    right: 0 !important;
+    display: flex;
+    justify-content: center;
   }
 }

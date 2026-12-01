@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "nombre": "Teclado mecánico K70",
+    "categoria": "Teclados",
+    "descripcion": "Switches rojos, retroiluminación RGB y formato TKL.",
+    "precio": 85000,
+    "precioLista": null,
+    "stock": 12,
+    "imagen": "img/teclado.svg",
+    "alt": "Teclado mecánico con retroiluminación"
+  },
+  {
+    "id": 2,
+    "nombre": "Mouse inalámbrico M3",
+    "categoria": "Mouses",
+    "descripcion": "Sensor de 16.000 DPI y batería de 70 horas.",
+    "precio": 42000,
+    "precioLista": null,
+    "stock": 20,
+    "imagen": "img/mouse.svg",
+    "alt": "Mouse inalámbrico ergonómico"
+  },
+  {
+    "id": 3,
+    "nombre": "Auriculares H5 Pro",
+    "categoria": "Auriculares",
+    "descripcion": "Sonido envolvente y micrófono con cancelación de ruido.",
+    "precio": 68500,
+    "precioLista": null,
+    "stock": 8,
+    "imagen": "img/auriculares.svg",
+    "alt": "Auriculares over-ear con micrófono"
+  },
+  {
+    "id": 4,
+    "nombre": "Monitor 27\" QHD",
+    "categoria": "Monitores",
+    "descripcion": "Panel IPS a 165 Hz, ideal para trabajo y juegos.",
+    "precio": 390000,
+    "precioLista": null,
+    "stock": 5,
+    "imagen": "img/monitor.svg",
+    "alt": "Monitor de 27 pulgadas"
+  },
+  {
+    "id": 5,
+    "nombre": "Auriculares Gamer JBL Quantum 650 Black",
+    "categoria": "Auriculares",
+    "descripcion": "Auriculares gamer over-ear con micrófono, en color negro.",
+    "precio": 399999,
+    "precioLista": null,
+    "stock": 6,
+    "imagen": "img/auriculares-quantum-650.svg",
+    "alt": "Auriculares gamer negros con detalles naranjas"
+  },
+  {
+    "id": 6,
+    "nombre": "Auriculares JBL Quantum 520 Inalámbricos",
+    "categoria": "Auriculares",
+    "descripcion": "Inalámbricos y multiplataforma, pensados para gaming.",
+    "precio": 289999,
+    "precioLista": null,
+    "stock": 10,
+    "imagen": "img/auriculares-quantum-520.svg",
+    "alt": "Auriculares inalámbricos blancos"
+  },
+  {
+    "id": 7,
+    "nombre": "Auriculares JBL Quantum 100M2 Negro",
+    "categoria": "Auriculares",
+    "descripcion": "Auriculares gamer livianos con cable y micrófono.",
+    "precio": 89999,
+    "precioLista": null,
+    "stock": 15,
+    "imagen": "img/auriculares-quantum-100.svg",
+    "alt": "Auriculares negros con cable"
+  },
+  {
+    "id": 8,
+    "nombre": "Xiaomi Gaming Monitor G24i",
+    "categoria": "Monitores",
+    "descripcion": "Monitor gamer de 24 pulgadas.",
+    "precio": 283999,
+    "precioLista": 400999,
+    "stock": 4,
+    "imagen": "img/monitor-xiaomi-g24i.svg",
+    "alt": "Monitor gamer de 24 pulgadas con base"
+  },
+  {
+    "id": 9,
+    "nombre": "Silla Gamer Admiral Negro",
+    "categoria": "Sillas",
+    "descripcion": "Silla gamer de respaldo alto con apoyabrazos, en color negro.",
+    "precio": 199999,
+    "precioLista": 299999,
+    "stock": 3,
+    "imagen": "img/silla-gamer.svg",
+    "alt": "Silla gamer negra con ruedas"
+  },
+  {
+    "id": 10,
+    "nombre": "Joystick PS5 Sony DualSense Midnight Black",
+    "categoria": "Joysticks",
+    "descripcion": "Control inalámbrico oficial de Sony para PS5.",
+    "precio": 163999,
+    "precioLista": 184999,
+    "stock": 9,
+    "imagen": "img/joystick-dualsense.svg",
+    "alt": "Joystick inalámbrico negro"
+  }
+]
