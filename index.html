@@ -3,30 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NexoTech: tienda de accesorios y periféricos de computación en Buenos Aires.">
-  <title>NexoTech | Accesorios de computación</title>
+
+
+  <title>NexoTech | Tienda de tecnología y accesorios gamer</title>
+  <meta name="description" content="NexoTech: tienda online de teclados, mouses, auriculares, monitores y accesorios gamer en Buenos Aires. Comprá con carrito online y consultanos por el formulario de contacto.">
+  <meta name="keywords" content="tecnología, accesorios de computación, teclados, mouses, auriculares gamer, monitores, sillas gamer, Buenos Aires">
+  <meta name="author" content="Luis Rodríguez">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#134e4a">
+
+ 
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NexoTech | Tienda de tecnología y accesorios gamer">
+  <meta property="og:description" content="Teclados, mouses, auriculares, monitores y más, con carrito de compras online.">
+  <meta property="og:image" content="img/hero.svg">
+  <meta property="og:locale" content="es_AR">
+
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
-  <!-- Hoja de estilos externa -->
+  
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
+
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
   <!-- ===== HEADER ===== -->
-  <header class="header" >
+  <header class="header" id="inicio">
     <div class="header__contenedor">
       <a href="#inicio" class="logo">
         <img src="img/logo.svg" alt="Logo de NexoTech" width="40" height="40">
-        <span class="logo">NexoTech</span>
+        <span>NexoTech</span>
       </a>
-      
 
       <!-- ===== NAV ===== -->
-      <nav class="nav"  aria-label="Navegación principal">
+      <nav class="nav" aria-label="Navegación principal">
         <ul class="nav__lista">
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#productos">Productos</a></li>
@@ -34,64 +54,46 @@
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </nav>
+
+      
+      <button type="button" class="carrito-boton" id="boton-carrito"
+              data-bs-toggle="offcanvas" data-bs-target="#carrito" aria-controls="carrito"
+              aria-label="Abrir carrito. 0 productos">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+          <path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.8a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/>
+        </svg>
+        <span class="carrito-boton__texto">Carrito</span>
+        <span class="carrito-boton__contador" id="contador-carrito" aria-hidden="true">0</span>
+      </button>
     </div>
   </header>
 
   <!-- ===== MAIN ===== -->
-  <main>
+  <main id="contenido">
 
     <!-- Hero -->
-    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+    <section class="hero" aria-labelledby="titulo-hero">
       <div class="hero__texto">
         <h1 id="titulo-hero">Todo para tu <strong>setup</strong>, en un solo lugar</h1>
-        <p>Teclados, mouse, auriculares y monitores elegidos por gente que trabaja todos los días frente a la computadora.</p>
+        <p>Teclados, mouses, auriculares, monitores y sillas elegidos por gente que trabaja y juega todos los días frente a la computadora.</p>
         <a href="#productos" class="boton">Ver productos</a>
       </div>
       <img class="hero__imagen" src="img/hero.svg" alt="Ilustración de un escritorio con monitor, teclado y mouse" width="480" height="360">
     </section>
 
-    <!-- Productos (Flexbox) -->
+    <!-- Productos (Flexbox): las cards se generan con JavaScript a partir de data/productos.json -->
     <section class="productos" id="productos" aria-labelledby="titulo-productos">
       <h2 id="titulo-productos">Productos</h2>
-      <p class="seccion__intro">Una selección de los más pedidos del mes.</p>
+      <p class="seccion__intro">Precios en pesos argentinos. Agregalos al carrito y finalizá tu compra.</p>
 
-      <div class="productos__contenedor">
-        <article class="card">
-          <img src="img/teclado.svg" alt="Teclado mecánico con retroiluminación" width="300" height="200">
-          <div class="card__cuerpo">
-            <h3>Teclado mecánico K70</h3>
-            <p>Switches rojos, retroiluminación RGB y formato TKL.</p>
-            <p class="card__precio">$ 85.000</p>
-          </div>
-        </article>
-
-        <article class="card">
-          <img src="img/mouse.svg" alt="Mouse inalámbrico ergonómico" width="300" height="200">
-          <div class="card__cuerpo">
-            <h3>Mouse inalámbrico M3</h3>
-            <p>Sensor de 16.000 DPI y batería de 70 horas.</p>
-            <p class="card__precio">$ 42.000</p>
-          </div>
-        </article>
-
-        <article class="card">
-          <img src="img/auriculares.svg" alt="Auriculares over-ear con micrófono" width="300" height="200">
-          <div class="card__cuerpo">
-            <h3>Auriculares H5 Pro</h3>
-            <p>Sonido envolvente y micrófono con cancelación de ruido.</p>
-            <p class="card__precio">$ 68.500</p>
-          </div>
-        </article>
-
-        <article class="card">
-          <img src="img/monitor.svg" alt="Monitor de 27 pulgadas" width="300" height="200">
-          <div class="card__cuerpo">
-            <h3>Monitor 27" QHD</h3>
-            <p>Panel IPS a 165 Hz, ideal para trabajo y juegos.</p>
-            <p class="card__precio">$ 390.000</p>
-          </div>
-        </article>
+      <div class="productos__contenedor" id="lista-productos" aria-live="polite" aria-busy="true">
+        <p class="productos__estado">Cargando productos…</p>
       </div>
+
+      <noscript>
+        <p class="productos__estado">Para ver los productos y usar el carrito necesitás activar JavaScript.</p>
+      </noscript>
     </section>
 
     <!-- Reseñas (Grid) -->
@@ -132,24 +134,28 @@
       </div>
     </section>
 
-    <!-- Contacto (Formspree + Media Queries) -->
+    <!-- Contacto (Formspree + Media Queries + validación con JavaScript) -->
     <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
       <h2 id="titulo-contacto">Contacto</h2>
       <p class="seccion__intro">¿Tenés dudas sobre algún producto? Escribinos.</p>
 
       <div class="contacto__contenedor">
-        <!-- Reemplazar TU_ID_FORMSPREE por el ID de tu formulario en formspree.io -->
-        <form class="formulario" action="https://formspree.io/f/maeqlned" method="POST">
+       
+        <form class="formulario" id="formulario-contacto" action="https://formspree.io/f/maeqlned" method="POST" novalidate>
           <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required aria-describedby="error-nombre">
+          <p class="invalid-feedback" id="error-nombre"></p>
 
           <label for="email">Correo electrónico</label>
-          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required aria-describedby="error-email">
+          <p class="invalid-feedback" id="error-email"></p>
 
           <label for="mensaje">Mensaje</label>
-          <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribí tu consulta" required></textarea>
+          <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribí tu consulta" required aria-describedby="error-mensaje"></textarea>
+          <p class="invalid-feedback" id="error-mensaje"></p>
 
-          <button type="submit" class="boton">Enviar mensaje</button>
+          <button type="submit" class="boton" id="boton-enviar">Enviar mensaje</button>
+          <div class="formulario__estado" id="estado-formulario" role="status" aria-live="polite"></div>
         </form>
 
         <div class="contacto__mapa">
@@ -167,13 +173,71 @@
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <p>&copy; 2026 NexoTech. Proyecto educativo para Talento Tech - Front-End JS.</p>
+    <p>&copy; 2026 NexoTech. Proyecto educativo para Talento Tech – Front-End JS.</p>
     <ul class="footer__redes">
       <li><a href="#inicio">Volver arriba</a></li>
-      <li><a title="Pagina principal de Instagram" href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a title="Pagina principal de GitHub" href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
   </footer>
 
+  <!-- ===== CARRITO (panel lateral offcanvas de Bootstrap) ===== -->
+  <aside class="offcanvas offcanvas-end carrito" tabindex="-1" id="carrito" aria-labelledby="titulo-carrito">
+    <div class="offcanvas-header carrito__encabezado">
+      <h2 class="offcanvas-title" id="titulo-carrito">Tu carrito</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar carrito"></button>
+    </div>
+
+    <div class="offcanvas-body carrito__cuerpo">
+      <p class="carrito__vacio" id="carrito-vacio">Tu carrito está vacío. ¡Agregá algún producto!</p>
+      <ul class="carrito__lista" id="carrito-lista" aria-label="Productos en el carrito"></ul>
+    </div>
+
+    <div class="carrito__resumen">
+      <p class="carrito__total">
+        <span>Total (<span id="carrito-cantidad">0 productos</span>)</span>
+        <strong id="carrito-total">$ 0</strong>
+      </p>
+      <div class="carrito__acciones">
+        <button type="button" class="btn btn-outline-secondary" id="boton-vaciar">Vaciar carrito</button>
+        <button type="button" class="btn btn-warning fw-semibold" id="boton-finalizar"
+                data-bs-toggle="modal" data-bs-target="#modal-compra">Finalizar compra</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== MODAL PARA SIMULAR LA COMPRA ===== -->
+  <div class="modal fade" id="modal-compra" tabindex="-1" aria-labelledby="titulo-compra" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-4" id="titulo-compra">Confirmar compra</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="resumen-compra">
+          <!-- El resumen se completa con JavaScript -->
+        </div>
+        <div class="modal-footer" id="pie-compra">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Seguir comprando</button>
+          <button type="button" class="btn btn-warning fw-semibold" id="boton-confirmar">Confirmar compra</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== AVISOS (toast de Bootstrap) ===== -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast aviso" id="aviso" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="aviso-mensaje"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar aviso"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 (JS: offcanvas, modal y toast) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <!-- Toda la interactividad del sitio -->
+  <script src="js/script.js" defer></script>
 </body>
 </html>
