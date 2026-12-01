@@ -39,48 +39,6 @@ Permitir que el usuario vea el catálogo de productos, los agregue a un carrito 
 | SEO | Metaetiquetas `description`, `keywords`, `author`, `robots` y Open Graph |
 | Hosting | GitHub Pages |
 
-## Cómo agregar productos
-
-Agregá un objeto nuevo a `data/productos.json`, con un `id` que no se repita:
-
-```json
-{
-  "id": 11,
-  "nombre": "Nombre del producto",
-  "categoria": "Teclados",
-  "descripcion": "Descripción corta.",
-  "precio": 50000,
-  "precioLista": null,
-  "stock": 10,
-  "imagen": "img/nombre-de-la-imagen.svg",
-  "alt": "Descripción de la imagen"
-}
-```
-
-- `precio`: precio en pesos, sin puntos.
-- `precioLista`: precio anterior si el producto está en oferta, o `null` si no lo está.
-- La imagen va en la carpeta `img/`.
-
-## Cómo verlo en tu computadora
-
-Los navegadores bloquean `fetch` cuando se abre `index.html` con doble clic (`file://`). Para probarlo localmente usá la extensión **Live Server** de VS Code, o corré `python -m http.server` en la carpeta del proyecto y entrá a `http://localhost:8000`. En GitHub Pages funciona sin configurar nada.
-
-## Estructura de archivos
-
-```
-├── index.html
-├── README.md
-├── css/
-│   └── styles.css
-├── js/
-│   └── script.js
-├── data/
-│   └── productos.json
-└── img/
-    ├── logo.svg
-    ├── hero.svg
-    └── (una ilustración por producto)
-```
 
 ## Tecnologías
 
@@ -98,8 +56,8 @@ Los productos de JBL, Xiaomi, Admiral y Sony toman nombres y precios publicados 
 
 ## Sitio publicado
 
-- Repositorio: `https://github.com/USUARIO/NOMBRE-REPO`
-- GitHub Pages: `https://USUARIO.github.io/NOMBRE-REPO/`
+- Repositorio: `https://github.com/lrodriguezvergara/talento-tech-proyecto-final`
+- GitHub Pages: `https://lrodriguezvergara.github.io/talento-tech-proyecto-final/`
 
 ## Autor
 
